@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c07vn0fhfgphx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_au3lq"]
+radius = 28.0
+
+[node name="Area2D" type="Area2D" unique_id=2119374311]
+collision_layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1780973519]
+color = Color(1, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=999044081]
+shape = SubResource("CircleShape2D_au3lq")

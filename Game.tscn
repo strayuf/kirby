@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://hkaili4esjrl"]
+
+[ext_resource type="Script" uid="uid://ue8yw7a530vj" path="res://scripts/hud.gd" id="1_ibkli"]
+[ext_resource type="Script" uid="uid://bj4os326eqnls" path="res://scripts/game.gd" id="1_qbsmt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ve7bo"]
+
+[node name="Game" type="Node2D" unique_id=2024214500]
+script = ExtResource("1_qbsmt")
+
+[node name="Basket_Kirby" type="CharacterBody2D" parent="." unique_id=1569299529]
+
+[node name="ColorRect" type="ColorRect" parent="Basket_Kirby" unique_id=1195451434]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Basket_Kirby" unique_id=2035670362]
+shape = SubResource("RectangleShape2D_ve7bo")
+
+[node name="Timer" type="Timer" parent="." unique_id=1380963434]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1240522697]
+script = ExtResource("1_ibkli")
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1559362474]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="HUD/MarginContainer" unique_id=1100259307]
+layout_mode = 2
+text = "Score: 0"
+
+[node name="LivesContainer" type="HBoxContainer" parent="HUD" unique_id=2137531675]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HUDButtons" type="HBoxContainer" parent="HUD" unique_id=1831411312]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BtnPause" type="Button" parent="HUD/HUDButtons" unique_id=1174919779]
+layout_mode = 2
+text = "Pause"
+
+[node name="BtnMainMenu" type="Button" parent="HUD/HUDButtons" unique_id=2009342478]
+layout_mode = 2
+text = "Menu"
+
+[node name="StartOverlay" type="Control" parent="HUD" unique_id=1988166283]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/StartOverlay" unique_id=1974472813]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/StartOverlay/VBoxContainer" unique_id=1247293477]
+layout_mode = 2
+text = "Ready?"
+
+[node name="BtnStart" type="Button" parent="HUD/StartOverlay/VBoxContainer" unique_id=2048761600]
+layout_mode = 2
+text = "Start Game"
+
+[node name="PauseOverlay" type="Control" parent="HUD" unique_id=618311797]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseOverlay" unique_id=926134836]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/PauseOverlay/VBoxContainer" unique_id=2050319756]
+layout_mode = 2
+text = "Paused"
+
+[node name="BtnResume" type="Button" parent="HUD/PauseOverlay/VBoxContainer" unique_id=1811304380]
+layout_mode = 2
+
+[node name="BtnRestart" type="Button" parent="HUD/PauseOverlay/VBoxContainer" unique_id=758621574]
+layout_mode = 2
+text = "Restart"
+
+[node name="BtnMainMenu" type="Button" parent="HUD/PauseOverlay/VBoxContainer" unique_id=251515746]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="GameOverPanel" type="Control" parent="HUD" unique_id=224187997]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOverPanel" unique_id=1729167041]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/GameOverPanel/VBoxContainer" unique_id=1218254441]
+layout_mode = 2
+text = "Game Over"
+
+[node name="FinalScoreLabel" type="Label" parent="HUD/GameOverPanel/VBoxContainer" unique_id=5381980]
+layout_mode = 2
+text = "Final Score: 0"
+
+[node name="BtnRestart" type="Button" parent="HUD/GameOverPanel/VBoxContainer" unique_id=2086516785]
+layout_mode = 2
+text = "Play Again"
+
+[node name="BtnMainMenu" type="Button" parent="HUD/GameOverPanel/VBoxContainer" unique_id=684747551]
+layout_mode = 2
+text = "Main Menu"
